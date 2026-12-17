@@ -1,20 +1,27 @@
-module top
-(
-    input clk,
-    output [5:0] led
+module top (
+    input  wire       clk,
+    output wire [5:0] led
 );
 
-localparam WAIT_TIME = 13500000;
-reg [5:0] ledCounter = 0;
-reg [23:0] clockCounter = 0;
+    reg  [7:0] a;
+    reg  [7:0] b;
+    wire [7:0] sum;
+    wire       c;
 
-always @(posedge clk) begin
-    clockCounter <= clockCounter + 1;
-    if (clockCounter == WAIT_TIME) begin
-        clockCounter <= 0;
-        ledCounter <= ledCounter + 1;
+    // Create an 8-bit adder
+    sum_8bit fa (
+        .a (a),
+        .b (b),
+        .s (sum),
+        .c (c)
+    );
+
+    // Execute a + b
+    always @(posedge clk) begin
+        a <= 8'd2;
+        b <= 8'd1;
     end
-end
 
-assign led = ledCounter;
+    assign led = ~sum[5:0];     // Will lit second bit (6'b0000 0010)
+
 endmodule
